@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * Shower survey → Google Sheets.
  * Paste into Extensions → Apps Script of the response spreadsheet, then Deploy → New deployment → Web app
