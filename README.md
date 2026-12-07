@@ -5,7 +5,6 @@
 
 - קישור לסקר: https://michalgt-create.github.io/shower-moment/
 - התשובות נשמרות בגיליון Google Sheets של החוקרות, דרך Google Apps Script (`google-apps-script/Code.gs`).
-
 ## חיבור הסקר לגיליון (פעם אחת)
 
 1. פותחים ב־Google Drive גיליון חדש בשם **"סקר מקלחת – תשובות"**.
