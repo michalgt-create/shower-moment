@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הרגע שלך במקלחת</title>
+<meta name="description" content="סקר קצר ואנונימי על מה שקורה לנו לפני המקלחת, בתוכה ואחריה. כ־7 דקות.">
+<meta property="og:title" content="הרגע שלך במקלחת">
+<meta property="og:description" content="סקר קצר ואנונימי על מה שקורה לנו לפני המקלחת, בתוכה ואחריה · כ־7 דקות">
+<meta property="og:image" content="https://michalgt-create.github.io/shower-moment/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://michalgt-create.github.io/shower-moment/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one calm column, one section per screen; the shower-head dot plate is the only ornament and doubles as the progress meter */
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --ink:#10212A; --muted:#5B6E74; --line:#E3EBEC; --soft:#F4F8F8;
+  --orange:#E8714F; --yellow:#D9A21E; --green:#7FAF3A; --teal:#2A9D90; --purple:#7566E8;
+  --accent:var(--teal);
+  --font:"Assistant", "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--font);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding-block:28px 64px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+#plate{width:64px;height:64px;flex:none}
+.brand{font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--muted)}
+.brand b{color:var(--ink)}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 26px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--teal),var(--green),var(--yellow),var(--orange));transition:width .4s ease}
+h1{font-weight:300;font-size:40px;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h2{font-weight:600;font-size:15px;letter-spacing:.06em;margin:0 0 6px}
+.lead{font-size:19px;color:var(--ink);margin:0 0 14px}
+.note{font-size:15px;color:var(--muted)}
+.q{padding:20px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q label.qt, .q .qt{display:block;font-weight:600;font-size:18.5px;margin-bottom:4px;text-wrap:pretty}
+.q .hint{display:block;font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);border-radius:99px;font-size:16.5px;background:#fff;transition:all .15s;cursor:pointer;user-select:none}
+.opt input:checked + span{border-color:var(--accent);background:var(--accent);color:#fff}
+.opt input:focus-visible + span{outline:3px solid var(--purple);outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale .opt span{display:block;text-align:center;padding:11px 0;border-radius:12px;font-weight:600}
+.anchors{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-top:6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);resize:vertical}
+textarea{min-height:110px}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent);background:#fff}
+.other{margin-top:10px}
+.nav{display:flex;gap:10px;margin-top:26px;align-items:center}
+button{font:inherit;font-weight:600;font-size:18px;border:0;border-radius:99px;padding:13px 26px;cursor:pointer}
+.primary{background:var(--ink);color:#fff}
+.primary:hover{background:#1c3642}
+.ghost{background:transparent;color:var(--muted);padding-inline:12px}
+button:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+button[disabled]{opacity:.5;cursor:default}
+.consent{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15.5px;margin:18px 0}
+.consent ul{margin:6px 0 0;padding-inline-start:20px}
+.err{color:#B3261E;font-size:15px;margin-top:10px}
+.stage{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.08em;padding:3px 11px;border-radius:99px;color:#fff;margin-bottom:10px}
+.done{text-align:center;padding-top:20px}
+.done #plateBig{width:150px;height:150px;margin:0 auto 10px;display:block}
+@media (max-width:420px){h1{font-size:33px}.opt span{font-size:15.5px;padding:8px 13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg id="plate" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <div class="brand"><b>הרגע שלך במקלחת</b><br>מחקר משתמשים · תואר שני בעיצוב, HIT</div>
+  </header>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<script>
+/* ===== settings ===== */
+const ENDPOINT = "";            // Google Apps Script web-app URL (filled in after setup)
+const SURVEY_VERSION = "v1-2026-12";
+
+/* ===== survey content ===== */
+const AGREE = ["בכלל לא","","","","מאוד"];
+const S = [
+ {id:"intro"},
+ {id:"about", stage:"קצת עלייך / עליך", color:"--purple", qs:[
+   {k:"age", t:"גיל", type:"one", o:["עד 24","25–34","35–44","45–54","55–64","65+"]},
+   {k:"gender", t:"מגדר", type:"one", o:["אישה","גבר","אחר","מעדיפ/ה לא לענות"]},
+   {k:"household", t:"עם מי את/ה גר/ה?", hint:"אפשר לבחור יותר מאחד", type:"many", o:["לבד","בן/בת זוג","ילדים","הורים","שותפים"]},
+   {k:"day", t:"איך נראה רוב היום שלך?", type:"one", o:["עבודה מחוץ לבית","עבודה מהבית","לימודים","טיפול בילדים או במשפחה","פנסיה","אחר"]},
+ ]},
+ {id:"habit", stage:"השגרה", color:"--purple", qs:[
+   {k:"when", t:"מתי את/ה בדרך כלל מתקלח/ת?", hint:"אפשר לבחור יותר מאחד", type:"many", o:["בוקר","צהריים או אחר הצהריים","ערב","רגע לפני השינה","אחרי אימון","משתנה"]},
+   {k:"length", t:"כמה זמן נמשכת מקלחת רגילה שלך?", type:"one", o:["פחות מ־5 דקות","5–10 דקות","10–20 דקות","יותר מ־20 דקות"]},
+   {k:"role", t:"מה המקלחת עושה בשבילך בעיקר?", hint:"עד שלוש תשובות", type:"many", max:3, other:true, o:["להתנקות","להתעורר","להירגע","לסגור את היום","לעבור ממצב למצב","להתחמם","להתכונן לשינה","לחשוב","זמן לעצמי","לשחרר רגשות"]},
+ ]},
+ {id:"role", stage:"התפקיד של המקלחת", color:"--teal", intro:"עד כמה המשפטים הבאים נכונים לגבייך / לגביך?", qs:[
+   {k:"r_transition", t:"המקלחת מסמנת לי מעבר בין חלקים ביום", type:"scale"},
+   {k:"r_leave_behind", t:"אחרי מקלחת אני מרגיש/ה שהשארתי מאחור את מה שקרה קודם", type:"scale"},
+   {k:"r_mine", t:"המקלחת היא זמן שהוא רק שלי", type:"scale"},
+   {k:"r_chore", t:"לפעמים המקלחת מרגישה לי כמו עוד מטלה", type:"scale"},
+   {k:"r_skip", t:"ביום שבו אני מדלג/ת על מקלחת, משהו ביום מרגיש לא גמור", type:"scale"},
+ ]},
+ {id:"before", stage:"לפני המקלחת", color:"--yellow", qs:[
+   {k:"b_anticipate", t:"באיזו מידה את/ה מחכה למקלחת במהלך היום?", type:"scale"},
+   {k:"b_when_wait", t:"מתי את/ה הכי מחכה למקלחת, ולמה?", hint:"משפט או שניים", type:"text", short:true},
+   {k:"b_prep", t:"מה את/ה עושה לפני שנכנסים?", hint:"אפשר לבחור יותר מאחד", type:"many", other:true, o:["מוזיקה או פודקאסט","מכין/ה מגבת או חלוק","משאיר/ה את הטלפון בחוץ","לוקח/ת את הטלפון פנימה","משנה תאורה","בוחר/ת מוצרים או ריח","מחכה שהחדר יתחמם","שום דבר מיוחד"]},
+ ]},
+ {id:"during", stage:"בתוך המים", color:"--orange", qs:[
+   {k:"d_good", t:"מה הופך מקלחת לטובה במיוחד בשבילך?", hint:"אפשר לבחור יותר מאחד", type:"many", other:true, o:["חום המים","המגע והעוצמה של הזרם","הצליל של המים","ריח","אדים","שקט","להיות לבד","זמן לחשוב","לשיר או לדבר עם עצמי","לבכות או לשחרר"]},
+   {k:"d_mind", t:"מה קורה לך בראש בדרך כלל במקלחת?", type:"one", o:["הראש מתרוקן","מחשבות נודדות","מתכנן/ת את מה שיבוא","עולים רעיונות","דאגות שחוזרות","מתמקד/ת בתחושות","תלוי ביום"]},
+   {k:"d_emotion", t:"האם יש מצבים שבהם את/ה נוטה להתקלח או להאריך את המקלחת?", hint:"אפשר לבחור יותר מאחד", type:"many", o:["לחץ","עייפות","עצב","כעס","בדידות","התרגשות לפני משהו","אחרי יום קשה","לא, זה לא קשור למצב שלי"]},
+ ]},
+ {id:"break", stage:"מה מפריע", color:"--orange", qs:[
+   {k:"x_breakers", t:"מה מפריע לך להרגיש שהמקלחת \"עשתה את שלה\"?", hint:"אפשר לבחור יותר מאחד", type:"many", other:true, o:["לחץ זמן","מישהו מחכה או דופק בדלת","המים החמים נגמרים","קור כשיוצאים","מחשבות שלא עוזבות","רעש מהבית","טלפון והודעות","החלל עצמו (תאורה, ניקיון, צפיפות)","אין לי באמת זמן לעצמי","שום דבר"]},
+ ]},
+ {id:"after", stage:"אחרי המקלחת", color:"--green", qs:[
+   {k:"a_feel", t:"איך את/ה בדרך כלל מרגיש/ה מיד אחרי?", hint:"עד שתי תשובות", type:"many", max:2, o:["רגוע/ה","רענן/ה ומוכן/ה ליום","מוכן/ה לשינה","מלא/ת אנרגיה","נקי/ה, וזהו","כמו קודם","קר לי או לחוץ לי"]},
+   {k:"a_last", t:"כמה זמן נשארת התחושה הטובה?", type:"one", o:["כמה דקות","עד שחוזרים לעניינים","שעה או יותר","עד סוף היום או הלילה","אין תחושה מיוחדת"]},
+   {k:"a_ends", t:"מה בדרך כלל \"מוחק\" את התחושה הטובה שאחרי?", hint:"משפט או שניים", type:"text", short:true},
+ ]},
+ {id:"stories", stage:"שני סיפורים קטנים", color:"--teal", intro:"זה החלק הכי חשוב לנו. אין תשובות נכונות, ומספיקים כמה משפטים.", qs:[
+   {k:"s_good", t:"ספר/י על מקלחת אחת מהשבוע האחרון שהרגישה שהיא באמת \"עשתה את שלה\".", hint:"מה קרה לפניה, מה הרגשת בתוך המים, ואיך יצאת ממנה?", type:"text"},
+   {k:"s_bad", t:"ועל מקלחת אחת שהרגישה כמו מטלה, או שמשהו שבר אותה.", hint:"מה קרה, ובאיזה רגע זה התקלקל?", type:"text"},
+   {k:"s_gives", t:"מה המקלחת נותנת לך שאין לך במקום אחר בבית?", type:"text", short:true},
+ ]},
+ {id:"follow", stage:"להמשך המחקר", color:"--purple", qs:[
+   {k:"f_join", t:"נשמח להמשיך עם כמה אנשים לשיחה קצרה (כ־15 דקות) או ליומן מקלחות של שבוע. מעניין אותך?", type:"one", o:["כן, לשיחה","כן, ליומן","כן, לשניהם","לא, תודה"]},
+   {k:"_contact", t:"אם כן, איך אפשר ליצור איתך קשר?", hint:"שם וטלפון או מייל. הפרטים נשמרים בנפרד מהתשובות שלך, כך שהתשובות נשארות אנונימיות.", type:"text", short:true, showIf:a=>a.f_join && a.f_join!=="לא, תודה"},
+ ]},
+ {id:"done"}
+];
+
+/* ===== state ===== */
+let answers = {}, step = 0, startedAt = Date.now(), sending = false;
+const sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random().toString(16).slice(2));
+try { const d = JSON.parse(localStorage.getItem("shower-survey-draft")||"null"); if (d && d.v===SURVEY_VERSION && !d.sent) { answers = d.answers||{}; step = Math.min(d.step||0, S.length-2); } } catch(e){}
+function saveDraft(sent){ try{ localStorage.setItem("shower-survey-draft", JSON.stringify({v:SURVEY_VERSION, answers, step, sent:!!sent})); }catch(e){} }
+
+/* ===== shower-head plate (dots) ===== */
+const COLORS = ["#E8714F","#D9A21E","#7FAF3A","#2A9D90","#7566E8"];
+function drawPlate(svg, lit){
+  const ns="http://www.w3.org/2000/svg"; svg.innerHTML="";
+  const rings=[[0,1],[11,6],[21,12],[31,18],[41,24]];
+  const ring=document.createElementNS(ns,"circle"); ring.setAttribute("cx",50);ring.setAttribute("cy",50);ring.setAttribute("r",48);ring.setAttribute("fill","none");ring.setAttribute("stroke","#E3EBEC");ring.setAttribute("stroke-width","1.5"); svg.appendChild(ring);
+  let n=0,total=rings.reduce((s,r)=>s+r[1],0);
+  rings.forEach(([r,count],ri)=>{ for(let i=0;i<count;i++){ const a=(i/count)*Math.PI*2+ri*.3;
+      const c=document.createElementNS(ns,"circle"); c.setAttribute("cx",(50+r*Math.cos(a)).toFixed(2)); c.setAttribute("cy",(50+r*Math.sin(a)).toFixed(2));
+      c.setAttribute("r", ri===0?4.2:3.1); const on = n < Math.round(total*lit);
+      c.setAttribute("fill", on ? COLORS[ri%COLORS.length] : "#E3EBEC"); svg.appendChild(c); n++; } });
+}
+
+/* ===== rendering ===== */
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function progress(){ const p = step/(S.length-1); document.getElementById("bar").style.width = (p*100)+"%"; drawPlate(document.getElementById("plate"), Math.max(p,.08)); }
+
+function render(){
+  progress(); const sec = S[step]; window.scrollTo({top:0,behavior:"smooth"});
+  if (sec.id==="intro") return renderIntro();
+  if (sec.id==="done") return renderDone();
+  let h = `<span class="stage" style="background:var(${sec.color})">${esc(sec.stage)}</span>`;
+  if (sec.intro) h += `<p class="lead">${esc(sec.intro)}</p>`;
+  sec.qs.forEach(q => { if (q.showIf && !q.showIf(answers)) return; h += renderQ(q); });
+  h += `<div class="err" id="err" hidden></div><div class="nav">
+          <button class="primary" id="next">${step===S.length-2 ? "שליחה" : "המשך"}</button>
+          <button class="ghost" id="back">חזרה</button></div>
+        <p class="note" style="margin-top:14px">אפשר לדלג על כל שאלה.</p>`;
+  app.innerHTML = h; bind(sec);
+}
+function renderQ(q){
+  const v = answers[q.k];
+  let h = `<div class="q" data-k="${q.k}"><span class="qt" id="t_${q.k}">${esc(q.t)}</span>`;
+  if (q.hint) h += `<span class="hint">${esc(q.hint)}</span>`;
+  if (q.type==="scale"){
+    h += `<div class="scale" role="radiogroup" aria-labelledby="t_${q.k}">` + [1,2,3,4,5].map(n=>`<label class="opt"><input type="radio" name="${q.k}" value="${n}" ${String(v)===String(n)?"checked":""} aria-label="${n}"><span>${n}</span></label>`).join("") + `</div><div class="anchors"><span>${AGREE[0]}</span><span>${AGREE[4]}</span></div>`;
+  } else if (q.type==="one" || q.type==="many"){
+    const multi = q.type==="many", sel = multi ? (v||[]) : v;
+    h += `<div class="opts" role="${multi?"group":"radiogroup"}" aria-labelledby="t_${q.k}">` + q.o.map((o,i)=>{
+      const on = multi ? sel.includes(o) : sel===o;
+      return `<label class="opt"><input type="${multi?"checkbox":"radio"}" name="${q.k}" value="${esc(o)}" ${on?"checked":""}><span>${esc(o)}</span></label>`; }).join("") + `</div>`;
+    if (q.other) h += `<input type="text" class="other" id="o_${q.k}" placeholder="משהו אחר? (לא חובה)" value="${esc(answers[q.k+"_other"]||"")}">`;
+  } else if (q.type==="text"){
+    h += q.short ? `<input type="text" id="x_${q.k}" value="${esc(v||"")}">` : `<textarea id="x_${q.k}">${esc(v||"")}</textarea>`;
+  }
+  return h + `</div>`;
+}
+function bind(sec){
+  sec.qs.forEach(q=>{
+    const box = app.querySelector(`[data-k="${q.k}"]`); if (!box) return;
+    if (q.type==="text"){ const el = document.getElementById("x_"+q.k); el.addEventListener("input",()=>{answers[q.k]=el.value; saveDraft();}); }
+    box.querySelectorAll("input[type=radio],input[type=checkbox]").forEach(inp=>inp.addEventListener("change",()=>{
+      if (q.type==="many"){
+        let cur = Array.from(box.querySelectorAll("input:checked")).map(x=>x.value);
+        if (q.max && cur.length>q.max){ inp.checked=false; cur = cur.filter(x=>x!==inp.value); }
+        answers[q.k]=cur;
+      } else { answers[q.k] = q.type==="scale" ? Number(inp.value) : inp.value; }
+      saveDraft(); if (q.k==="f_join") { render(); }
+    }));
+    if (q.other){ const o=document.getElementById("o_"+q.k); o.addEventListener("input",()=>{answers[q.k+"_other"]=o.value; saveDraft();}); }
+  });
+  document.getElementById("next").onclick = ()=> step===S.length-2 ? submit() : go(1);
+  document.getElementById("back").onclick = ()=> go(-1);
+}
+function go(d){ step=Math.max(0,Math.min(S.length-1,step+d)); saveDraft(); render(); }
+
+function renderIntro(){
+  app.innerHTML = `<h1>מה קורה לנו כשאנחנו נכנסים למקלחת?</h1>
+   <p class="lead">אנחנו חוקרות את המקלחת כרגע של מעבר בשגרת היום: מהציפייה, דרך הזמן במים ועד מה שקורה אחרי. נשמח לשמוע איך זה אצלך.</p>
+   <p class="note">כ־7 דקות · 9 חלקים קצרים · אין תשובות נכונות</p>
+   <div class="consent"><b>לפני שמתחילים</b><ul>
+     <li>הסקר אנונימי. לא נשאל שם, ולא נשמרים פרטים מזהים.</li>
+     <li>אפשר לדלג על כל שאלה ולהפסיק בכל רגע.</li>
+     <li>התשובות ישמשו רק למחקר אקדמי בקורס "מתודולוגיות חדשניות בעיצוב", תואר שני בעיצוב, מכון טכנולוגי חולון.</li>
+     <li>החוקרות: מיכל ועטרה.</li></ul></div>
+   <div class="nav"><button class="primary" id="start">מתחילים</button></div>`;
+  document.getElementById("start").onclick = ()=>{ startedAt = Date.now(); go(1); };
+}
+function renderDone(){
+  document.getElementById("bar").style.width="100%";
+  app.innerHTML = `<div class="done"><svg id="plateBig" viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <h1>תודה רבה!</h1><p class="lead">התשובות נשמרו. הן יעזרו לנו להבין מה המקלחת עושה בשביל אנשים, ומתי היא מצליחה.</p>
+    <p class="note">אפשר להעביר את הקישור לחברים ולמשפחה. כל תשובה עוזרת.</p></div>`;
+  drawPlate(document.getElementById("plateBig"),1); drawPlate(document.getElementById("plate"),1);
+}
+
+async function submit(){
+  if (sending) return; const err = document.getElementById("err"), btn = document.getElementById("next");
+  if (!ENDPOINT){ err.hidden=false; err.textContent="הסקר עדיין במצב בדיקה ולא מחובר לשמירה. אם קיבלת את הקישור, אנא עדכן/י את מי ששלח לך."; return; }
+  sending = true; btn.disabled = true; btn.textContent = "שולח...";
+  const payload = {response_id:sid, submitted_at:new Date().toISOString(), duration_sec:Math.round((Date.now()-startedAt)/1000), version:SURVEY_VERSION};
+  S.forEach(sec=>(sec.qs||[]).forEach(q=>{ const v=answers[q.k]; payload[q.k] = Array.isArray(v) ? v.join(" | ") : (v ?? "");
+      if (q.other) payload[q.k+"_other"] = answers[q.k+"_other"]||""; }));
+  try {
+    await fetch(ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+    saveDraft(true); try{ localStorage.removeItem("shower-survey-draft"); }catch(e){}
+    step = S.length-1; render();
+  } catch(e){
+    sending=false; btn.disabled=false; btn.textContent="שליחה";
+    err.hidden=false; err.textContent="השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב. התשובות שלך שמורות בדפדפן.";
+  }
+}
+render();
+</script>
+</body>
+</html>
